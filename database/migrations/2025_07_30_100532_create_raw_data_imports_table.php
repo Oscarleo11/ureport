@@ -151,7 +151,7 @@ return new class extends Migration {
             $table->string('EconomicStatus')->nullable();
             $table->string('AnnualSales')->nullable(); 
             $table->string('RegistrationNumber')->nullable();
-            $table->string('RegistrationNumberIssuerCountr')->nullable();
+            $table->string('RegistrationNumberIssuerCountry')->nullable();
             $table->string('TaxNumber')->nullable();
             $table->string('TaxNumberIssuerCountry')->nullable();
             $table->string('BCEAONumber')->nullable();
