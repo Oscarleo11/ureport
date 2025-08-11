@@ -3,6 +3,9 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ImportController;
 use App\Http\Controllers\XmlExportController;
+use App\Http\Controllers\XmlController;
+
+
 
 
 
@@ -38,7 +41,11 @@ Route::delete('/import', [ImportController::class, 'destroy'])->name('import.des
 Route::post('/import/inline-update/{id}', [ImportController::class, 'inlineUpdate'])->name('import.inlineUpdate');
 
 
-Route::get('/export/xml', [XmlExportController::class, 'export'])->name('xml.export');
+
+Route::post('/xml/prepare', [XmlController::class, 'prepare'])->name('xml.prepare');
+
+// Route unique pour l'export XML (génération du fichier)
+Route::get('/export/xml', [XmlExportController::class, 'generate'])->name('xml.export');
 
 
 require __DIR__.'/auth.php';

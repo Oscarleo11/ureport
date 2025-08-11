@@ -15,6 +15,7 @@
         </div>
     @endif
 
+
     <!-- Tableau principal -->
     <div class="row justify-content-center">
         <div class="col-md-12">
@@ -95,7 +96,6 @@
                                                         <i class="fas fa-eye mr-1"></i>
                                                         Voir
                                                     </a>
-
                                                     <!-- Bouton Supprimer -->
                                                     <form
                                                         action="{{ route('import.destroy', [
@@ -112,17 +112,41 @@
                                                             <i class="fas fa-trash mr-1"></i>
                                                             Supprimer
                                                         </button>
-                                                        <a href="{{ route('xml.export') }}" class="btn btn-warning btn-sm">
-                                                           Exporter XML
-                                                        </a>
-
                                                     </form>
+                                                    <!-- Bouton Transférer vers XML Contracts (par mois/année) -->
+                                                    <form action="{{ route('xml.prepare') }}" method="POST" class="d-inline ml-1">
+                                                        @csrf
+                                                        <input type="hidden" name="month" value="{{ $import->import_month }}">
+                                                        <input type="hidden" name="year" value="{{ $import->import_year }}">
+                                                        <button type="submit" class="btn btn-warning btn-sm" title="Transférer ce mois/année vers XML Contracts">
+                                                            <i class="fas fa-random mr-1"></i>Transférer XML
+                                                        </button>
+                                                    </form>
+                                                    <!-- Bouton Exporter XML (par mois/année) -->
+                                                    <a href="{{ route('xml.export', ['month' => $import->import_month, 'year' => $import->import_year]) }}" class="btn btn-success btn-sm ml-1" title="Exporter le XML de ce mois/année">
+                                                        <i class="fas fa-file-export mr-1"></i>Exporter XML
+                                                    </a>
                                                 </div>
                                             </td>
                                         </tr>
                                     @endforeach
                                 </tbody>
                             </table>
+
+                            {{-- <!-- Actions globales (optionnelles) -->
+                            <div class="mt-3">
+                                <form action="{{ route('xml.prepare') }}" method="POST" class="d-inline-block mr-2"
+                                    onsubmit="return confirm('Transférer toutes les données affichées vers xml_contracts ?');">
+                                    @csrf
+                                    <button type="submit" class="btn btn-warning">
+                                        <i class="fas fa-random mr-1"></i>Transférer tout vers XML Contracts
+                                    </button>
+                                </form>
+                                <a href="{{ route('xml.export') }}" class="btn btn-success">
+                                    <i class="fas fa-file-export mr-1"></i>Exporter tout le XML (tous les mois/années)
+                                </a>
+                            </div> --}}
+
                         </div>
                     @else
                         <!-- État vide -->
